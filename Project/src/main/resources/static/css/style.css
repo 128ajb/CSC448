@@ -1,0 +1,166 @@
+  /*Jordan Buck and AJ Burnham*/
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+    .navbar {
+      background: #2f5d50;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      min-height: 64px;
+      position: relative;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 0.25rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      padding: 0.6rem 0.9rem;
+      border-radius: 6px;
+      display: block;
+      transition: background 0.15s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible { background: rgba(255, 255, 255, 0.18); }
+
+    .nav-links a[aria-current="page"] { background: rgba(255, 255, 255, 0.28); font-weight: 600; }
+
+    .nav-left, .nav-right { display: flex; gap: 0.25rem; list-style: none; align-items: center; }
+
+    .nav-main { display: flex; flex: 1; justify-content: space-between; align-items: center; }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      color: #fff;
+      font-size: 1.75rem;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle { display: block; margin-left: auto; }
+      .nav-main {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #2f5d50;
+        padding: 0.5rem 1.5rem 1rem;
+        z-index: 10;
+      }
+      .nav-main.open { display: flex; }
+      .nav-left, .nav-right { flex-direction: column; align-items: stretch; }
+    }
+    
+.content {
+  padding: 2rem;
+  text-align: center;
+  background-color: #d3d0d0;
+}
+
+.application-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: #f9f9f9;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+  display: flex;
+}
+.form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.form-row label {
+  width: 180px;
+}
+
+.form-row input,
+.form-row textarea {
+  flex: 1;
+}
+.button{
+  grid-column: 1 / 3;
+  width: fit-content;
+  justify-self: center;
+}
+.animal-list {
+  
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  list-style: none;
+  grid-column: 1 / 2;
+  padding: 0;
+  margin: 0;
+}
+.animal-image {
+  width: 200px;
+  height: auto;
+  border-radius: 8px;
+}
+.animal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.dropdown-container {
+    position: relative;
+    display: inline-block;
+    color: black;
+}
+
+.dropdown-menu {
+    color: black;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    list-style: none;
+    background: white;
+    padding: 0.5rem 0;
+    margin: 0;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0,0,0,.1);
+}
+
+.dropdown-menu a {
+  color:black;
+  text-decoration: none;
+}
+.dropdown-menu a:hover {
+    color: #555;
+}
+
+.dropdown-container:hover .dropdown-menu {
+    display: block;
+}
+
+.centereditems {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}

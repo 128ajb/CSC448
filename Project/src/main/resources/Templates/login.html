@@ -1,0 +1,61 @@
+<!-- Jordan Buck and AJ Burnham -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="nav-bar">
+            <nav class="navbar" aria-label="Main navigation">
+                <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-main">&#9776;</button>
+
+                <div class="nav-main" id="nav-main">
+                    <ul class="nav-links nav-left">
+                        <li><a aria-current="page">Home</a></li>
+                        <li><a >View Animals</a></li>
+                        <li><a >Adoption Application</a></li>
+                        <li><a >Apply for Foster Care</a></li>
+                        
+                       
+                        <div class = dropdown-container>
+                            <button class="dropdown" aria-haspopup="true" aria-expanded="false">More</button>
+                            <ul class="dropdown-menu" aria-label="More options">
+                                <li><a>Admin View</a></li>
+                                <li><a>Application View</a></li>
+                                <li><a>Inventory Ordering</a></li>
+                                <li><a>Calendar View</a></li>
+                        
+                            </ul>
+                        </div>
+
+                    </ul>
+
+                    <ul class="nav-links nav-right">
+                        <li><a href="/login.html">Sign In</a></li>
+                        <li><a href="/createaccount.html">Account</a></li>
+                    </ul>
+                </div>
+            </nav>
+    </div>
+    <div class="centereditems">
+
+    <div class="login-header">
+        <h1>Login</h1>
+    </div>
+    <div class="login-container">
+
+        <form>
+            <input type = email placeholder = "Email" name = "email" required>
+            <input type = password placeholder = "Password" name = "password" required>
+            <button type = submit>Login</button>
+        </form>
+    </div>
+    <a href="/createaccount.html">Create Account</a>
+    <a href="/changepassword.html">Change Password</a>  
+    </div> 
+    
+</body>
+</html>
