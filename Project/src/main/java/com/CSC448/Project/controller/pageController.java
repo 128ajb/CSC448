@@ -70,4 +70,9 @@ public String login() {
 public String specificAnimal() {
     return "specificanimal";
 }
+
+@GetMapping("/volunteer")
+public String volunteer() {
+    return "volunteer";
+}
 }
