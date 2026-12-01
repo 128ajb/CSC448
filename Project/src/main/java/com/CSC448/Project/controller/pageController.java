@@ -22,10 +22,6 @@ public class pageController {
         return "adoptionapplication";
     }
 
-    @GetMapping("/foster")
-    public String fosterAnimal() {
-        return "fosteranimal";
-    }
     @GetMapping("/applications")
 public String applicationView() {
     return "applicationview";
