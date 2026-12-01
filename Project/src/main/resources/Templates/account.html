@@ -1,0 +1,178 @@
+<!-- Jordan Buck and AJ Burnham -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="nav-bar">
+            <nav class="navbar" aria-label="Main navigation">
+                <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-main">&#9776;</button>
+
+                <div class="nav-main" id="nav-main">
+                    <ul class="nav-links nav-left">
+                        <li><a href="/index.html" aria-current="page">Home</a></li>
+                        <li><a href="/viewanimal.html">View Animals</a></li>
+                        <li><a href="/adoptionapplication.html">Adoption Application</a></li>
+                        <li><a href="/volunteer.html">Volunteer</a></li>
+                        
+                       
+                        <div class = dropdown-container>
+                            <button class="dropdown" aria-haspopup="true" aria-expanded="false">More</button>
+                            <ul class="dropdown-menu" aria-label="More options">
+                                <li><a href = "adminview.html">Admin View</a></li>
+                                <li><a href = "applicationview.html">Application View</a></li>
+                                <li><a href = "addanimal.html">Add Animal</a></li>
+                                <li><a href = "editanimal.html">Edit Animal</a></li>
+
+                        
+                            </ul>
+                        </div>
+
+                    </ul>
+
+                    <ul class="nav-links nav-right">
+                        <li><a href="/login.html">Sign In</a></li>
+                        <li><a href="/createaccount.html">Account</a></li>
+                    </ul>
+                </div>
+            </nav>
+    </div>
+
+    
+<main class="account-page">
+
+    <h1>My Account</h1>
+    <p class="account-intro">Manage your account and keep track of your adoption applications.</p>
+
+    <!-- Personal Information -->
+    <section class="account-section">
+        <h2>Personal Information</h2>
+
+        <div class="account-information">
+            <p>
+                <strong>First Name:</strong>
+                <span th:text="${user.firstName}">First Name</span>
+            </p>
+
+            <p>
+                <strong>Last Name:</strong>
+                <span th:text="${user.lastName}">Last Name</span>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <span th:text="${user.email}">Email</span>
+            </p>
+        </div>
+
+        <a href="#edit-profile" class="account-button">
+            Edit Profile
+        </a>
+    </section>
+
+
+    <!-- Edit Profile -->
+    <section class="account-section" id="edit-profile">
+        <h2>Edit Profile</h2>
+
+        <form th:action="@{/account/update}" method="post">
+
+            <label for="firstName">First Name</label>
+            <input type="text"
+                   id="firstName"
+                   name="firstName"
+                   th:value="${user.firstName}"
+                   required>
+
+            <label for="lastName">Last Name</label>
+            <input type="text"
+                   id="lastName"
+                   name="lastName"
+                   th:value="${user.lastName}"
+                   required>
+
+            <label for="email">Email</label>
+            <input type="email"
+                   id="email"
+                   name="email"
+                   th:value="${user.email}"
+                   required>
+
+            <label for="password">New Password (Optional)</label>
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter a new password">
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+    </section>
+
+
+    <!-- Adoption Applications -->
+    <section class="account-section">
+        <h2>My Adoption Applications</h2>
+
+        <div th:if="${#lists.isEmpty(applications)}">
+            <p>You have not submitted any adoption applications yet.</p>
+            <a th:href="@{/animals}" class="account-button">
+                Browse Animals
+            </a>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(applications)}">
+
+            <div class="application-card"
+                 th:each="application : ${applications}">
+
+                <h3 th:text="${application.animalName}">
+                    Animal Name
+                </h3>
+
+                <p>
+                    <strong>Application Date:</strong>
+                    <span th:text="${application.applicationDate}">
+                        Application Date
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Application Status:</strong>
+                    <span class="application-status"
+                          th:text="${application.applicationStatus}"
+                          th:classappend="${application.applicationStatus == 'Approved'} ? ' status-approved' :
+                                          (${application.applicationStatus == 'Rejected'} ? ' status-rejected' : ' status-pending')">
+                        Pending
+                    </span>
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+
+
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('nav-main');
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+
+    <footer class="footer">
+    <a href = contactus.html>Contact Us</a>
+    <p>&copy; 2023 Animal Shelter. All rights reserved.</p>
+  </footer>
+</body>
+</html>
