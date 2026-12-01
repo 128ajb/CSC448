@@ -26,7 +26,9 @@
                             <ul class="dropdown-menu" aria-label="More options">
                                 <li><a href = "adminview.html">Admin View</a></li>
                                 <li><a href = "applicationview.html">Application View</a></li>
-                        
+                                <li><a href = "addanimal.html">Add Animal</a></li> 
+                                <li><a href = "editanimal.html">Edit Animal</a></li>
+
                             </ul>
                         </div>
 
@@ -68,15 +70,39 @@
       <input type="text" id="address" name="address" required>
     </div>
 
-    <div class="form-row">
-      <label for="animal-interested-in">Animals You Are Interested In Fostering:</label>
-      <textarea id="animal-interested-in" name="animal-interested-in" required></textarea>
-    </div>
+ 
+<fieldset>
+    <legend>Available Days</legend>
+
+    <label><input type="checkbox" name="days" value="Monday"> Monday</label><br>
+    <label><input type="checkbox" name="days" value="Tuesday"> Tuesday</label><br>
+    <label><input type="checkbox" name="days" value="Wednesday"> Wednesday</label><br>
+    <label><input type="checkbox" name="days" value="Thursday"> Thursday</label><br>
+    <label><input type="checkbox" name="days" value="Friday"> Friday</label><br>
+    <label><input type="checkbox" name="days" value="Saturday"> Saturday</label>
+</fieldset>
+
+<br>
+
+<fieldset>
+    <legend>Available Time Slots</legend>
+
+    <label><input type="checkbox" name="times" value="9:00 AM"> 9:00 AM - 10:00 AM</label><br>
+    <label><input type="checkbox" name="times" value="10:00 AM"> 10:00 AM - 11:00 AM</label><br>
+    <label><input type="checkbox" name="times" value="11:00 AM"> 11:00 AM - 12:00 PM</label><br>
+    <label><input type="checkbox" name="times" value="12:00 PM"> 12:00 PM - 1:00 PM</label><br>
+    <label><input type="checkbox" name="times" value="1:00 PM"> 1:00 PM - 2:00 PM</label>
+</fieldset>
+
+
 
     <div class="form-row">
+
       <button class="button" type="submit">Submit Application</button>
     </div>
   </form>
+
+  
 
   <script>
     const toggle = document.querySelector('.menu-toggle');

@@ -23,6 +23,8 @@
           <ul class="dropdown-menu" aria-label="More options">
               <li><a href = "adminview.html">Admin View</a></li>
               <li><a href = "applicationview.html">Application View</a></li>
+              <li><a href = "addanimal.html">Add Animal</a></li> 
+              <li><a href = "editanimal.html">Edit Animal</a></li>
 
       
           </ul>
@@ -46,7 +48,7 @@
       <input
         type="text"
         name="keyword"
-        placeholder="Search by breed, name, or species">
+        placeholder="Search by breed, name,age,size, or gender.">
         <button type="submit">Search</button>
     </form>
 
@@ -56,7 +58,15 @@
         <h2>Animal 1</h2>
         <p>Breed: Labrador Retriever</p>
         <p>Age: 3 years</p>
+
         <a href="/specificanimal.html">View Details</a>
+         <div class="animal-buttons">
+        <a href="/editanimal">Edit Animal</a>
+
+        <button type="button" onclick="deleteAnimal()">
+            Delete Animal
+        </button>
+    </div>
       </div>
 
       <div class="animal-card">
@@ -65,6 +75,14 @@
         <p>Breed: German Shepherd</p>
         <p>Age: 5 years</p>
         <a href="/specificanimal.html">View Details</a>
+
+         <div class="animal-buttons">
+        <a href="/editanimal">Edit Animal</a>
+
+        <button type="button" onclick="deleteAnimal()">
+            Delete Animal
+        </button>
+    </div>
       </div>
 
       <div class="animal-card">
@@ -74,6 +92,14 @@
         <p>Age: 2 years</p>
         <a href="/specificanimal.html">View Details</a>
 
+       <div class="animal-buttons">
+        <a href="/editanimal">Edit Animal</a>
+
+        <button type="button" onclick="deleteAnimal()">
+            Delete Animal
+        </button>
+         </div>
+
       </div>
       <div class="animal-card">
         <img class="animal-image" src="\Pictures\Persiancat.jpg" alt="Animal 4">
@@ -81,6 +107,15 @@
         <p>Breed: Persian Cat</p>
         <p>Age: 4 years</p>
         <a href="/specificanimal.html">View Details</a>
+
+         <div class="animal-buttons">
+        <a href="/editanimal">Edit Animal</a>
+
+        <button type="button" onclick="deleteAnimal()">
+            Delete Animal
+        </button>
+        </div>
+
       </div>
       
       <!-- Add more animal cards as needed -->
