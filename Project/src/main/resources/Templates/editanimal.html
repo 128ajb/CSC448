@@ -112,6 +112,33 @@
                        name="animalImage" accept="image/*">
             </div>
 
+
+            <h3>Medical Information</h3>
+
+        <label>Vaccination Status:</label>
+        <select name="vaccinationStatus">
+            <option value="Up to date">Up to date</option>
+            <option value="Needs vaccinations">Needs vaccinations</option>
+            <option value="Unknown">Unknown</option>
+        </select>
+
+        <label>Spay/Neuter Status:</label>
+        <select name="spayedNeutered">
+            <option value="Spayed">Spayed</option>
+            <option value="Neutered">Neutered</option>
+            <option value="No">Not spayed/neutered</option>
+            <option value="Unknown">Unknown</option>
+        </select>
+
+        <h3>Dietary Needs</h3>
+        <textarea name="dietaryNeeds"></textarea>
+
+        <h3>Behavioral Information</h3>
+        <textarea name="behavioralInformation"></textarea>
+
+        <h3>Special Care Requirements</h3>
+        <textarea name="specialCareRequirements"></textarea>
+
             <!-- Buttons -->
             <div class="form-row">
                 <button type="submit">Save Changes</button>
