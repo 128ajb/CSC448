@@ -30,14 +30,136 @@
          </div>
       </ul>
 
-
-
       <ul class="nav-links nav-right">
         <li><a href="/login.html">Sign In</a></li>
         <li><a href="/createaccount.html">Account</a></li>
       </ul>
     </div>
   </nav>
+
+
+  <main class="specific-animal-container">
+
+    <!-- Animal Information -->
+    <section class="animal-details">
+
+        <div class="animal-image">
+            <img th:src="${animal.imageUrl}"
+                 alt="Picture of animal">
+        </div>
+
+        <div class="animal-basic-info">
+            <h1 th:text="${animal.name}">Animal Name</h1>
+
+            <p>
+                <strong>Breed:</strong>
+                <span th:text="${animal.breed}">Breed</span>
+            </p>
+
+            <p>
+                <strong>Age:</strong>
+                <span th:text="${animal.age}">Age</span>
+            </p>
+
+            <p>
+                <strong>Gender:</strong>
+                <span th:text="${animal.gender}">Gender</span>
+            </p>
+
+            <p>
+                <strong>Adoption Status:</strong>
+                <span th:text="${animal.adoptionStatus}">
+                    Available
+                </span>
+            </p>
+
+            <h3>About This Animal</h3>
+            <p th:text="${animal.description}">
+                Animal description goes here.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Medical Information -->
+    <section class="animal-care-section">
+
+        <h2>Medical Information</h2>
+
+        <div class="care-information">
+            <p>
+                <strong>Vaccination Status:</strong>
+                <span th:text="${animal.vaccinationStatus}">
+                    Unknown
+                </span>
+            </p>
+
+            <p>
+                <strong>Spay/Neuter Status:</strong>
+                <span th:text="${animal.spayedNeutered}">
+                    Unknown
+                </span>
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- Dietary Needs -->
+    <section class="animal-care-section">
+
+        <h2>Dietary Needs</h2>
+
+        <p th:text="${animal.dietaryNeeds}">
+            No dietary information available.
+        </p>
+
+    </section>
+
+
+    <!-- Behavioral Information -->
+    <section class="animal-care-section">
+
+        <h2>Behavioral Information</h2>
+
+        <p th:text="${animal.behavioralInformation}">
+            No behavioral information available.
+        </p>
+
+    </section>
+
+
+    <!-- Special Care Requirements -->
+    <section class="animal-care-section">
+
+        <h2>Special Care Requirements</h2>
+
+        <p th:text="${animal.specialCareRequirements}">
+            No special care requirements listed.
+        </p>
+
+    </section>
+
+
+    <!-- Adoption Information -->
+    <section class="animal-adoption-section">
+
+        <h2>Interested in Adopting?</h2>
+
+        <p>
+            If you are interested in providing this animal
+            with a home, you can submit an adoption application.
+        </p>
+
+        <a th:href="@{/adoption}" class="adoption-button">
+            Apply for Adoption
+        </a>
+
+    </section>
+
+</main>
 
   <script>
     const toggle = document.querySelector('.menu-toggle');
