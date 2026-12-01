@@ -1,0 +1,89 @@
+<!-- Jordan Buck and AJ Burnham -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="nav-bar">
+            <nav class="navbar" aria-label="Main navigation">
+                <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-main">&#9776;</button>
+
+                <div class="nav-main" id="nav-main">
+                    <ul class="nav-links nav-left">
+                        <li><a href="/index.html" aria-current="page">Home</a></li>
+                        <li><a href="/viewanimal.html">View Animals</a></li>
+                        <li><a href="/adoptionapplication.html">Adoption Application</a></li>
+                        <li><a href="/volunteer.html">Volunteer</a></li>
+                        
+                       
+                        <div class = dropdown-container>
+                            <button class="dropdown" aria-haspopup="true" aria-expanded="false">More</button>
+                            <ul class="dropdown-menu" aria-label="More options">
+                                <li><a href = "adminview.html">Admin View</a></li>
+                                <li><a href = "applicationview.html">Application View</a></li>
+
+                        
+                            </ul>
+                        </div>
+
+                    </ul>
+
+                    <ul class="nav-links nav-right">
+                        <li><a href="/login.html">Sign In</a></li>
+                        <li><a href="/createaccount.html">Account</a></li>
+                    </ul>
+                </div>
+            </nav>
+    </div>
+
+    <div class = "application-container">
+        <h1>Contact Us</h1>
+        <form>
+            <div class="form-row">
+                <label for="firstname">First Name:</label>
+                <input type="text" id="firstname" name="firstname" required>
+            </div>
+            <div class="form-row">
+                <label for="lastname">Last Name:</label>
+                <input type="text" id="lastname" name="lastname" required>
+            </div>
+
+            <div class="form-row">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-row">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div class="form-row">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+
+
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('nav-main');
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+
+    <footer class="footer">
+    <a href = contactus.html>Contact Us</a>
+    <p>&copy; 2023 Animal Shelter. All rights reserved.</p>
+  </footer>
+  
+</body>
+</html>

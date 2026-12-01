@@ -1,12 +1,14 @@
 <!-- Jordan Buck and AJ Burnham -->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
   <nav class="navbar" aria-label="Main navigation">
     <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-main">&#9776;</button>
@@ -15,22 +17,19 @@
       <ul class="nav-links nav-left">
         <li><a href="/index.html" aria-current="page">Home</a></li>
         <li><a href="/animals.html">View Animals</a></li>
-       <li><a href="/adoptionapplication.html">Adoption Application</a></li>
-       <li><a href="/fosteranimal.html">Apply for Foster Care</a></li>
-       <div class = dropdown-container>
-           <button class="dropdown" aria-haspopup="true" aria-expanded="false">More</button>
-           <ul class="dropdown-menu" aria-label="More options">
-              <li><a href = "adminview.html">Admin View</a></li>
-              <li><a href = "applicationview.html">Application View</a></li>
-              <li><a href = "inventoryordering.html">Inventory Ordering</a></li>
-               <li><a href = "calendarview.html">Calendar View</a></li>
-                       
-             </ul>
-          </div>
+        <li><a href="/adoptionapplication.html">Adoption Application</a></li>
+        <li><a href="/volunteer.html">Volunteer</a></li>
+        <div class=dropdown-container>
+          <button class="dropdown" aria-haspopup="true" aria-expanded="false">More</button>
+          <ul class="dropdown-menu" aria-label="More options">
+            <li><a href="adminview.html">Admin View</a></li>
+            <li><a href="applicationview.html">Application View</a></li>
+          </ul>
+        </div>
       </ul>
 
 
-       
+
 
       <ul class="nav-links nav-right">
         <li><a href="/login.html">Sign In</a></li>
@@ -46,6 +45,7 @@
       const open = menu.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open);
     });
-  </script>    
+  </script>
 </body>
+
 </html>
