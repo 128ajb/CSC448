@@ -36,10 +36,7 @@ public String adminView() {
     return "adminview";
 }
 
-@GetMapping("/calendar")
-public String calendarView() {
-    return "calendarview";
-}
+
 
 @GetMapping("/changepassword")
 public String changePassword() {
@@ -49,16 +46,6 @@ public String changePassword() {
 @GetMapping("/register")
 public String createAccount() {
     return "createaccount";
-}
-
-@GetMapping("/donations")
-public String donations() {
-    return "donations";
-}
-
-@GetMapping("/inventory")
-public String inventoryOrdering() {
-    return "inventoryordering";
 }
 
 @GetMapping("/login")
@@ -74,5 +61,24 @@ public String specificAnimal() {
 @GetMapping("/volunteer")
 public String volunteer() {
     return "volunteer";
+}
+
+@GetMapping("/addanimal")
+public String addAnimal() {
+    return "addanimal";
+}
+
+@GetMapping("/editanimal")
+public String editAnimal() {
+    return "editanimal";
+}
+
+@GetMapping("/contactus")
+public String contactUs() {
+    return "contactus";
+}
+@GetMapping("/account")
+public String account() {
+    return "account";
 }
 }
