@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
@@ -137,7 +136,15 @@ public class userService {
 
         return null;
     }
+public user findById(String id) {
+    for (user currentUser : loadUsers()) {
+        if (currentUser.getId().equals(id)) {
+            return currentUser;
+        }
+    }
 
+    return null;
+}
     public boolean checkPassword(String rawPassword, String passwordHash) {
         return passwordEncoder.matches(rawPassword, passwordHash);
     }

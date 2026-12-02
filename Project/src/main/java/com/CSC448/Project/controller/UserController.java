@@ -1,12 +1,15 @@
 
 package com.CSC448.Project.controller;
 
+import com.CSC448.Project.model.user;
 import com.CSC448.Project.service.userService;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import jakarta.servlet.http.HttpSession;
+
 
 @Controller
 public class UserController {
@@ -43,5 +46,30 @@ public class UserController {
 
             return "redirect:/register";
         }
+    }
+        @PostMapping("/login")
+    public String login(
+            @RequestParam String email,
+            @RequestParam String password,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+                
+        System.out.println("login post recieved");
+        user existingUser = userService.findByEmail(email);
+
+        if (existingUser != null &&
+            userService.checkPassword(password, existingUser.getPasswordHash())) {
+
+            session.setAttribute("userId", existingUser.getId());
+
+            return "redirect:/account";
+        }
+
+        redirectAttributes.addFlashAttribute(
+            "errorMessage",
+            "Invalid email or password."
+        );
+
+        return "redirect:/login";
     }
 }

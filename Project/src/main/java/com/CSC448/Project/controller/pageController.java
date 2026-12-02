@@ -3,10 +3,21 @@ package com.CSC448.Project.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import com.CSC448.Project.model.user;
+import com.CSC448.Project.service.userService;
+
+import jakarta.servlet.http.HttpSession;
+
+import org.springframework.ui.Model;
+
 
 @Controller
 public class pageController {
+private final userService userService;
 
+public pageController(userService userService) {
+    this.userService = userService;
+}
     @GetMapping("/")
     public String home() {
         return "index";
@@ -74,7 +85,22 @@ public String contactUs() {
     return "contactus";
 }
 @GetMapping("/account")
-public String account() {
+public String account(HttpSession session, Model model) {
+
+    String userId = (String) session.getAttribute("userId");
+
+    if (userId == null) {
+        return "redirect:/login";
+    }
+
+    user currentUser = userService.findById(userId);
+
+    if (currentUser == null) {
+        return "redirect:/login";
+    }
+
+    model.addAttribute("user", currentUser);
+
     return "account";
 }
 }
