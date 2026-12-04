@@ -9,14 +9,15 @@ import com.CSC448.Project.service.userService;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.ui.Model;
-
+import com.CSC448.Project.service.applicationService;
 
 @Controller
 public class pageController {
 private final userService userService;
-
-public pageController(userService userService) {
+private final applicationService applicationService;
+public pageController(userService userService, applicationService applicationService) {
     this.userService = userService;
+    this.applicationService = applicationService;
 }
     @GetMapping("/")
     public String home() {
@@ -33,7 +34,29 @@ public pageController(userService userService) {
 
 
 @GetMapping("/admin")
-public String adminView() {
+public String adminView(HttpSession session) {
+
+    String userId = (String) session.getAttribute("userId");
+
+    // User must be logged in.
+    if (userId == null) {
+        return "redirect:/login";
+    }
+
+    // Retrieve the actual user from storage.
+    user currentUser = userService.findById(userId);
+
+    // Invalidate session if the account no longer exists.
+    if (currentUser == null) {
+        session.invalidate();
+        return "redirect:/login";
+    }
+
+    // Only administrators can access this page.
+    if (!"ADMIN".equals(currentUser.getRole())) {
+        return "redirect:/";
+    }
+
     return "adminview";
 }
 
@@ -87,7 +110,8 @@ public String account(HttpSession session, Model model) {
     }
 
     model.addAttribute("user", currentUser);
-
+    model.addAttribute("applications",
+    applicationService.getApplicationsByUser(userId));
     return "account";
 }
 }

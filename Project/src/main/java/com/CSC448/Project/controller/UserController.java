@@ -78,4 +78,45 @@ public String logout(HttpSession session) {
     session.invalidate();
     return "redirect:/";
 }
+
+@PostMapping("/account/update")
+public String updateAccount(
+        @RequestParam String firstName,
+        @RequestParam String lastName,
+        @RequestParam String email,
+        @RequestParam(required = false) String password,
+        HttpSession session,
+        RedirectAttributes redirectAttributes) {
+
+    String userId = (String) session.getAttribute("userId");
+
+    if (userId == null) {
+        return "redirect:/login";
+    }
+
+    try {
+        boolean updated = userService.updateUserProfile(
+            userId,
+            firstName.trim(),
+            lastName.trim(),
+            email.trim(),
+            password
+        );
+
+        if (!updated) {
+            redirectAttributes.addFlashAttribute(
+                "errorMessage", "Account could not be found.");
+            return "redirect:/login";
+        }
+
+        redirectAttributes.addFlashAttribute(
+            "successMessage", "Your account has been updated.");
+
+    } catch (IllegalArgumentException e) {
+        redirectAttributes.addFlashAttribute(
+            "errorMessage", e.getMessage());
+    }
+
+    return "redirect:/account";
+}
 }

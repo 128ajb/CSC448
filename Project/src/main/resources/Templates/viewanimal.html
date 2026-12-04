@@ -43,14 +43,14 @@
 
             <a th:href="@{/animal(id=${animal.id})}">View Details</a>
 
-            <div class="animal-buttons">
-                <a th:href="@{/editanimal(id=${animal.id})}">Edit Animal</a>
+            <div class="animal-buttons" th:if="${navAdmin}">
+    <a th:href="@{/editanimal(id=${animal.id})}">Edit Animal</a>
 
-                <form action="/animals/delete" method="post">
-                    <input type="hidden" name="id" th:value="${animal.id}">
-                    <button type="submit">Delete Animal</button>
-                </form>
-            </div>
+    <form action="/animals/delete" method="post">
+        <input type="hidden" name="id" th:value="${animal.id}">
+        <button type="submit">Delete Animal</button>
+    </form>
+</div>
 
         </div>
     </div>

@@ -163,6 +163,48 @@ public class userService {
         return passwordEncoder.matches(rawPassword, passwordHash);
     }
 
+public boolean updateUserProfile(
+        String id,
+        String firstName,
+        String lastName,
+        String email,
+        String password) {
+
+    List<user> users = loadUsers();
+
+    // Check whether another user already has this email.
+    for (user currentUser : users) {
+        if (!currentUser.getId().equals(id) &&
+            currentUser.getEmail().equalsIgnoreCase(email)) {
+
+            throw new IllegalArgumentException(
+                "That email address is already in use."
+            );
+        }
+    }
+
+    // Find the account being updated.
+    for (user currentUser : users) {
+        if (currentUser.getId().equals(id)) {
+
+            currentUser.setFirstName(firstName);
+            currentUser.setLastName(lastName);
+            currentUser.setEmail(email);
+
+            // Only change the password if one was provided.
+            if (password != null && !password.trim().isEmpty()) {
+                currentUser.setPasswordHash(
+                    passwordEncoder.encode(password)
+                );
+            }
+
+            saveUsers(users);
+            return true;
+        }
+    }
+
+    return false;
+}
 
 public boolean updateUserRole(String id, String role) {
 

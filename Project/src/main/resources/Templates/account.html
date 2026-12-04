@@ -1,8 +1,7 @@
 
 <!-- Jordan Buck and AJ Burnham -->
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Account</title>
@@ -10,7 +9,15 @@
 </head>
 <body>
     <div th:replace="~{fragments/navbar :: navbar}"></div>
+<p th:if="${successMessage}"
+   th:text="${successMessage}"
+   class="success-message">
+</p>
 
+<p th:if="${errorMessage}"
+   th:text="${errorMessage}"
+   class="error-message">
+</p>
     <main class="account-page">
 
         <h1>My Account</h1>
@@ -83,47 +90,49 @@
         </section>
 
         <!-- Adoption Applications -->
-        <section class="account-section">
-            <h2>My Adoption Applications</h2>
+<section class="account-section">
+    <h2>My Adoption Applications</h2>
 
-            <div th:if="${#lists.isEmpty(applications)}">
-                <p>You have not submitted any adoption applications yet.</p>
+    <div th:if="${#lists.isEmpty(applications)}">
+        <p>You have not submitted any adoption applications yet.</p>
 
-                <a href="/animals" class="account-button">
-                    Browse Animals
-                </a>
-            </div>
+        <a href="/animals" class="account-button">
+            Browse Animals
+        </a>
+    </div>
 
-            <div th:unless="${#lists.isEmpty(applications)}">
+    <div th:unless="${#lists.isEmpty(applications)}">
 
-                <div class="application-card"
-                     th:each="application : ${applications}">
+        <div class="application-card"
+             th:each="app : ${applications}">
 
-                    <h3 th:text="${application.animalName}">
-                        Animal Name
-                    </h3>
+            <h3>
+                Animal ID:
+                <span th:text="${app.animalId}">Animal ID</span>
+            </h3>
 
-                    <p>
-                        <strong>Application Date:</strong>
-                        <span th:text="${application.applicationDate}">
-                            Application Date
-                        </span>
-                    </p>
+            <p>
+                <strong>Application Date:</strong>
+                <span th:text="${app.submittedAt}">
+                    Application Date
+                </span>
+            </p>
 
-                    <p>
-                        <strong>Application Status:</strong>
-                        <span class="application-status"
-                              th:text="${application.applicationStatus}"
-                              th:classappend="${application.applicationStatus == 'Approved'} ? ' status-approved' :
-                                              (${application.applicationStatus == 'Rejected'} ? ' status-rejected' : ' status-pending')">
-                            Pending
-                        </span>
-                    </p>
+            <p>
+                <strong>Application Status:</strong>
 
-                </div>
+                <span class="application-status"
+                      th:text="${app.status}"
+                      th:classappend="${app.status == 'APPROVED'} ? ' status-approved' :
+                                      (${app.status == 'REJECTED'} ? ' status-rejected' : ' status-pending')">
+                    PENDING
+                </span>
+            </p>
 
-            </div>
-        </section>
+        </div>
+
+    </div>
+</section>
 
     </main>
 

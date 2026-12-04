@@ -147,6 +147,17 @@ public class applicationService {
     public List<application> getAllApplications() {
         return loadApplications();
     }
+    public List<application> getApplicationsByUser(String userId) {
+    List<application> userApplications = new ArrayList<>();
+
+    for (application app : loadApplications()) {
+        if (app.getUserId().equals(userId)) {
+            userApplications.add(app);
+        }
+    }
+
+    return userApplications;
+}
 
     public synchronized boolean updateApplicationStatus(
             String applicationId,
