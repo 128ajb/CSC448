@@ -69,16 +69,21 @@ public String volunteer() {
 public String contactUs() {
     return "contactus";
 }
+
 @GetMapping("/account")
 public String account(HttpSession session, Model model) {
 
     String userId = (String) session.getAttribute("userId");
+
+    System.out.println("Account page userId: " + userId);
 
     if (userId == null) {
         return "redirect:/login";
     }
 
     user currentUser = userService.findById(userId);
+
+    System.out.println("Account page user: " + currentUser);
 
     if (currentUser == null) {
         return "redirect:/login";

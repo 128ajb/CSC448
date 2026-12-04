@@ -37,10 +37,21 @@
                     </li>
                 </ul>
 
-                <ul class="nav-links nav-right">
-                    <li><a href="/login">Sign In</a></li>
-                    <li><a href="/account" aria-current="page">Account</a></li>
-                </ul>
+               <ul class="nav-links nav-right">
+
+    <li th:if="${currentUser == null}">
+        <a href="/login">Sign In</a>
+    </li>
+
+    <li th:if="${currentUser != null}">
+        <a href="/account" aria-current="page">My Account</a>
+    </li>
+
+    <li th:if="${currentUser != null}">
+        <a href="/logout">Sign Out</a>
+    </li>
+
+</ul>
             </div>
         </nav>
     </div>
