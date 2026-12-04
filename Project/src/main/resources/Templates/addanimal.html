@@ -10,31 +10,7 @@
 </head>
 <body>
 
-<nav class="navbar">
-    <button class="menu-toggle" aria-label="Toggle menu"
-            aria-expanded="false" aria-controls="nav-main">&#9776;</button>
-
-    <div class="nav-main" id="nav-main">
-        <ul class="nav-links nav-left">
-            <li><a href="/">Home</a></li>
-            <li><a href="/animals">View Animals</a></li>
-            <li><a href="/adoption">Adoption Application</a></li>
-            <li><a href="/volunteer">Volunteer</a></li>
-            <div class="dropdown-container">
-                <button class="dropdown">More</button>
-                <ul class="dropdown-menu">
-                    <li><a href="/admin">Admin View</a></li>
-                    <li><a href="/applications">Application View</a></li>
-                </ul>
-            </div>
-        </ul>
-
-        <ul class="nav-links nav-right">
-            <li><a href="/login">Sign In</a></li>
-            <li><a href="/register">Account</a></li>
-        </ul>
-    </div>
-</nav>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
 
 <div class="application-container">
     <h1>Add Animal</h1>

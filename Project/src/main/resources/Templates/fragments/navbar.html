@@ -1,0 +1,39 @@
+<nav class="navbar" aria-label="Main navigation" th:fragment="navbar">
+    <button class="menu-toggle" aria-label="Toggle menu"
+            aria-expanded="false" aria-controls="nav-main">&#9776;</button>
+
+    <div class="nav-main" id="nav-main">
+        <ul class="nav-links nav-left">
+            <li><a href="/">Home</a></li>
+            <li><a href="/animals">View Animals</a></li>
+            <li><a href="/adoption">Adoption Application</a></li>
+            <li><a href="/volunteer">Volunteer</a></li>
+
+            <li class="dropdown-container" th:if="${navAdmin}">
+                <button class="dropdown" aria-haspopup="true" aria-expanded="false">More</button>
+                <ul class="dropdown-menu" aria-label="More options">
+                    <li><a href="/admin">Admin View</a></li>
+                    <li><a href="/applications">Application View</a></li>
+                    <li><a href="/addanimal">Add Animal</a></li>
+                    <li><a href="/animals">Choose Animal to Edit</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <ul class="nav-links nav-right">
+            <li th:if="${navUser == null}">
+                <a href="/login">Sign In</a>
+            </li>
+            <li th:if="${navUser == null}">
+                <a href="/register">Create Account</a>
+            </li>
+
+            <li th:if="${navUser != null}">
+                <a href="/account">My Account</a>
+            </li>
+            <li th:if="${navUser != null}">
+                <a href="/logout">Sign Out</a>
+            </li>
+        </ul>
+    </div>
+</nav>

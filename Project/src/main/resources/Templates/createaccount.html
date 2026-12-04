@@ -9,38 +9,7 @@
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
- <nav class="navbar" aria-label="Main navigation">
-                <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-main">&#9776;</button>
-
-                <div class="nav-main" id="nav-main">
-                    <ul class="nav-links nav-left">
-                        <li><a aria-current="page">Home</a></li>
-                        <li><a >View Animals</a></li>
-                        <li><a >Adoption Application</a></li>
-                        <li><a >Volunteer</a></li>
-                        
-                       
-                        <div class = dropdown-container>
-                            <button class="dropdown" aria-haspopup="true" aria-expanded="false">More</button>
-                            <ul class="dropdown-menu" aria-label="More options">
-                                <li><a >Admin View</a></li>
-                                <li><a >Application View</a></li>
-                                 <li><a >Add Animal</a></li>
-                                 <li><a >Edit Animal</a></li>
-
-                        
-                            </ul>
-                        </div>
-
-                    </ul>
-
-                    <ul class="nav-links nav-right">
-                        <li><a href="/login">Sign In</a></li>
-                        <li><a href="/account">Account</a></li>
-                    </ul>
-                </div>
-            </nav>
-    </div>
+ <div th:replace="~{fragments/navbar :: navbar}"></div>
     
     <div class="centereditems">
     <div class="create-account-container">

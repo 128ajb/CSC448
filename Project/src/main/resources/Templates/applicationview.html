@@ -1,60 +1,92 @@
-<!-- Jordan Buck and AJ Burnham --><!DOCTYPE html>
-<html lang="en">
+<!-- Jordan Buck and AJ Burnham -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Application View</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <nav class="navbar" aria-label="Main navigation">
-    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-main">&#9776;</button>
 
-    <div class="nav-main" id="nav-main">
-      <ul class="nav-links nav-left">
-        <li><a href="/" aria-current="page">Home</a></li>
-        <li><a href="/animals">View Animals</a></li>
-        <li><a href="/adoption">Adoption Application</a></li>
-        <li><a href="/volunteer">Volunteer</a></li>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
 
-      <div class = dropdown-container>
-        <button class="dropdown" aria-haspopup="true" aria-expanded="false">More</button>
-        <ul class="dropdown-menu" aria-label="More options">
-            <li><a href = "/admin">Admin View</a></li>
-            <li><a href = "/applications">Application View</a></li>
-            <li><a href = "/addanimal">Add Animal</a></li>
-            <li><a href = "/editanimal">Edit Animal</a></li>
-           
-        </ul>
-      </div>
-      </ul>
+<div class="application-container">
+    <h1>Adoption Applications</h1>
 
+    <p th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p th:if="${errorMessage}" th:text="${errorMessage}"></p>
 
+    <p th:if="${#lists.isEmpty(applications)}">
+        There are currently no adoption applications.
+    </p>
 
+    <div th:each="app : ${applications}">
+        <hr>
 
+        <h2>Application</h2>
 
-      <ul class="nav-links nav-right">
-        <li><a href="/login">Sign In</a></li>
-        <li><a href="/register">Account</a></li>
-      </ul>
+        <p><strong>Application ID:</strong>
+            <span th:text="${app.id}"></span>
+        </p>
+
+        <p><strong>Applicant User ID:</strong>
+            <span th:text="${app.userId}"></span>
+        </p>
+
+        <p><strong>Animal ID:</strong>
+            <span th:text="${app.animalId}"></span>
+        </p>
+
+        <p><strong>Phone:</strong>
+            <span th:text="${app.phone}"></span>
+        </p>
+
+        <p><strong>Address:</strong>
+            <span th:text="${app.address}"></span>
+        </p>
+
+        <p><strong>Reason for Adoption:</strong>
+            <span th:text="${app.reason}"></span>
+        </p>
+
+        <p><strong>Submitted:</strong>
+            <span th:text="${app.submittedAt}"></span>
+        </p>
+
+        <p><strong>Status:</strong>
+            <span th:text="${app.status}"></span>
+        </p>
+
+        <form action="/applications/status" method="POST">
+            <input type="hidden" name="applicationId"
+                   th:value="${app.id}">
+
+            <button type="submit" name="status" value="APPROVED">
+                Approve
+            </button>
+
+            <button type="submit" name="status" value="REJECTED">
+                Reject
+            </button>
+        </form>
     </div>
-  </nav>
+</div>
 
-
-  
-
-  <script>
+<script>
     const toggle = document.querySelector('.menu-toggle');
     const menu = document.getElementById('nav-main');
-    toggle.addEventListener('click', () => {
-      const open = menu.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open);
-    });
-  </script>    
 
-    <footer class="footer">
-    <a href = "/contactus">Contact Us</a>
+    toggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+    });
+</script>
+
+<footer class="footer">
+    <a href="/contactus">Contact Us</a>
     <p>&copy; 2023 Animal Shelter. All rights reserved.</p>
-  </footer>
+</footer>
+
 </body>
 </html>
