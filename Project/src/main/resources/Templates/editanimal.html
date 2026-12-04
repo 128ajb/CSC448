@@ -1,168 +1,158 @@
 <!-- Jordan Buck and AJ Burnham -->
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Edit Animal</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <div class="nav-bar">
-            <nav class="navbar" aria-label="Main navigation">
-                <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-main">&#9776;</button>
 
-                <div class="nav-main" id="nav-main">
-                    <ul class="nav-links nav-left">
-                        <li><a href="/index" aria-current="page">Home</a></li>
-                        <li><a href="/animals">View Animals</a></li>
-                        <li><a href="/adoption">Adoption Application</a></li>
-                        <li><a href="/volunteer">Volunteer</a></li>
-                        
-                       
-                        <div class = dropdown-container>
-                            <button class="dropdown" aria-haspopup="true" aria-expanded="false">More</button>
-                            <ul class="dropdown-menu" aria-label="More options">
-                                <li><a href = "/admin">Admin View</a></li>
-                                <li><a href = "/applications">Application View</a></li>
-                                <li><a href = "/addanimal">Add Animal</a></li>
-                                li><a href = "/editanimal">Edit Animal</a></li>
+<nav class="navbar">
+    <button class="menu-toggle" aria-label="Toggle menu"
+            aria-expanded="false" aria-controls="nav-main">&#9776;</button>
 
-                        
-                            </ul>
-                        </div>
+    <div class="nav-main" id="nav-main">
+        <ul class="nav-links nav-left">
+            <li><a href="/">Home</a></li>
+            <li><a href="/animals">View Animals</a></li>
+            <li><a href="/adoption">Adoption Application</a></li>
+            <li><a href="/volunteer">Volunteer</a></li>
+        </ul>
 
-                    </ul>
-
-                    <ul class="nav-links nav-right">
-                        <li><a href="/login">Sign In</a></li>
-                        <li><a href="/register">Account</a></li>
-                    </ul>
-                </div>
-            </nav>
+        <ul class="nav-links nav-right">
+            <li><a href="/login">Sign In</a></li>
+            <li><a href="/register">Account</a></li>
+        </ul>
     </div>
+</nav>
 
-    <div class="content">
-        <h1>Edit Animal Information</h1>
-        <p>Update the information for this animal.</p>
+<div class="content">
+    <h1>Edit Animal Information</h1>
+    <p>Update the information for this animal.</p>
 
-        <form action="/animals/update" method="post">
+    <form action="/animals/update" method="post">
 
-            <!-- Animal Name -->
-            <div class="form-row">
-                <label for="animalName">Animal Name:</label>
-                <input type="text" id="animalName"
-                       name="animalName" value="Buddy" required>
-            </div>
+        <input type="hidden" name="id" th:value="${animal.id}">
 
-            <!-- Animal Type -->
-            <div class="form-row">
-                <label for="animalType">Animal Type:</label>
-                <select id="animalType" name="animalType">
-                    <option value="Dog" selected>Dog</option>
-                    <option value="Cat">Cat</option>
-                    <option value="Other">Other</option>
-                </select>
-            </div>
+        <div class="form-row">
+            <label for="name">Animal Name:</label>
+            <input type="text" id="name" name="name"
+                   th:value="${animal.name}" required>
+        </div>
 
-            <!-- Breed -->
-            <div class="form-row">
-                <label for="breed">Breed:</label>
-                <input type="text" id="breed"
-                       name="breed" value="Labrador Retriever" required>
-            </div>
+        <div class="form-row">
+            <label for="type">Animal Type:</label>
+            <select id="type" name="type">
+                <option value="Dog" th:selected="${animal.type == 'Dog'}">Dog</option>
+                <option value="Cat" th:selected="${animal.type == 'Cat'}">Cat</option>
+                <option value="Other" th:selected="${animal.type == 'Other'}">Other</option>
+            </select>
+        </div>
 
-            <!-- Age -->
-            <div class="form-row">
-                <label for="age">Age:</label>
-                <input type="number" id="age"
-                       name="age" value="3" min="0" required>
-            </div>
+        <div class="form-row">
+            <label for="breed">Breed:</label>
+            <input type="text" id="breed" name="breed"
+                   th:value="${animal.breed}" required>
+        </div>
 
-            <!-- Gender -->
-            <div class="form-row">
-                <label for="gender">Gender:</label>
-                <select id="gender" name="gender">
-                    <option value="Male" selected>Male</option>
-                    <option value="Female">Female</option>
-                </select>
-            </div>
+        <div class="form-row">
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age"
+                   th:value="${animal.age}" min="0" required>
+        </div>
 
-            <!-- Description -->
-            <div class="form-row">
-                <label for="description">Description:</label>
-                <textarea id="description" name="description"
-                          rows="4">Friendly Labrador Retriever.</textarea>
-            </div>
+        <div class="form-row">
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender">
+                <option value="Male" th:selected="${animal.gender == 'Male'}">Male</option>
+                <option value="Female" th:selected="${animal.gender == 'Female'}">Female</option>
+            </select>
+        </div>
 
-            <!-- Adoption Status -->
-            <div class="form-row">
-                <label for="status">Adoption Status:</label>
-                <select id="status" name="status">
-                    <option value="Available" selected>Available</option>
-                    <option value="Pending">Pending</option>
-                    <option value="Adopted">Adopted</option>
-                </select>
-            </div>
+        <div class="form-row">
+            <label for="size">Size:</label>
+            <select id="size" name="size">
+                <option value="Small" th:selected="${animal.size == 'Small'}">Small</option>
+                <option value="Medium" th:selected="${animal.size == 'Medium'}">Medium</option>
+                <option value="Large" th:selected="${animal.size == 'Large'}">Large</option>
+            </select>
+        </div>
 
-            <!-- Animal Image -->
-            <div class="form-row">
-                <label for="animalImage">Animal Image:</label>
-                <input type="file" id="animalImage"
-                       name="animalImage" accept="image/*">
-            </div>
+        <div class="form-row">
+            <label for="adoptionStatus">Adoption Status:</label>
+            <select id="adoptionStatus" name="adoptionStatus">
+                <option value="Available" th:selected="${animal.adoptionStatus == 'Available'}">Available</option>
+                <option value="Pending" th:selected="${animal.adoptionStatus == 'Pending'}">Pending</option>
+                <option value="Adopted" th:selected="${animal.adoptionStatus == 'Adopted'}">Adopted</option>
+            </select>
+        </div>
 
+        <div class="form-row">
+            <label for="imageUrl">Animal Image URL:</label>
+            <input type="url" id="imageUrl" name="imageUrl"
+                   th:value="${animal.imageUrl}">
+        </div>
 
-            <h3>Medical Information</h3>
+        <div class="form-row">
+            <label for="description">Description:</label>
+            <textarea id="description" name="description"
+                      th:text="${animal.description}" required></textarea>
+        </div>
 
-        <label>Vaccination Status:</label>
-        <select name="vaccinationStatus">
-            <option value="Up to date">Up to date</option>
-            <option value="Needs vaccinations">Needs vaccinations</option>
-            <option value="Unknown">Unknown</option>
+        <h3>Medical Information</h3>
+
+        <label for="vaccinationStatus">Vaccination Status:</label>
+        <select id="vaccinationStatus" name="vaccinationStatus">
+            <option value="Unknown" th:selected="${animal.vaccinationStatus == 'Unknown'}">Unknown</option>
+            <option value="Up to date" th:selected="${animal.vaccinationStatus == 'Up to date'}">Up to date</option>
+            <option value="Needs vaccinations" th:selected="${animal.vaccinationStatus == 'Needs vaccinations'}">Needs vaccinations</option>
         </select>
 
-        <label>Spay/Neuter Status:</label>
-        <select name="spayedNeutered">
-            <option value="Spayed">Spayed</option>
-            <option value="Neutered">Neutered</option>
-            <option value="No">Not spayed/neutered</option>
-            <option value="Unknown">Unknown</option>
+        <label for="spayedNeutered">Spay/Neuter Status:</label>
+        <select id="spayedNeutered" name="spayedNeutered">
+            <option value="Unknown" th:selected="${animal.spayedNeutered == 'Unknown'}">Unknown</option>
+            <option value="Spayed" th:selected="${animal.spayedNeutered == 'Spayed'}">Spayed</option>
+            <option value="Neutered" th:selected="${animal.spayedNeutered == 'Neutered'}">Neutered</option>
+            <option value="No" th:selected="${animal.spayedNeutered == 'No'}">Not spayed/neutered</option>
         </select>
 
         <h3>Dietary Needs</h3>
-        <textarea name="dietaryNeeds"></textarea>
+        <textarea name="dietaryNeeds"
+                  th:text="${animal.dietaryNeeds}"></textarea>
 
         <h3>Behavioral Information</h3>
-        <textarea name="behavioralInformation"></textarea>
+        <textarea name="behavioralInformation"
+                  th:text="${animal.behavioralInformation}"></textarea>
 
         <h3>Special Care Requirements</h3>
-        <textarea name="specialCareRequirements"></textarea>
+        <textarea name="specialCareRequirements"
+                  th:text="${animal.specialCareRequirements}"></textarea>
 
-            <!-- Buttons -->
-            <div class="form-row">
-                <button type="submit">Save Changes</button>
-                <a href="/animals">Cancel</a>
-            </div>
+        <div class="form-row">
+            <button type="submit">Save Changes</button>
+            <a href="/animals">Cancel</a>
+        </div>
 
-        </form>
-    </div>
+    </form>
+</div>
 
-
-
-
-  <script>
+<script>
     const toggle = document.querySelector('.menu-toggle');
     const menu = document.getElementById('nav-main');
-    toggle.addEventListener('click', () => {
-      const open = menu.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open);
-    });
-  </script>
 
-    <footer class="footer">
-    <a href = "/contactus">Contact Us</a>
+    toggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+    });
+</script>
+
+<footer class="footer">
+    <a href="/contactus">Contact Us</a>
     <p>&copy; 2023 Animal Shelter. All rights reserved.</p>
-  </footer>
+</footer>
+
 </body>
 </html>

@@ -1,142 +1,101 @@
 <!-- Jordan Buck and AJ Burnham -->
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>View Animals</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <nav class="navbar" aria-label="Main navigation">
-    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-main">&#9776;</button>
+
+<nav class="navbar" aria-label="Main navigation">
+    <button class="menu-toggle" aria-label="Toggle menu"
+            aria-expanded="false" aria-controls="nav-main">&#9776;</button>
 
     <div class="nav-main" id="nav-main">
-      <ul class="nav-links nav-left">
-        <li><a href="/" aria-current="page">Home</a></li>
-        <li><a href="/animals">View Animals</a></li>
-        <li><a href="/adoption">Adoption Application</a></li>
-        <li><a href="/volunteer">Volunteer</a></li>
+        <ul class="nav-links nav-left">
+            <li><a href="/">Home</a></li>
+            <li><a href="/animals">View Animals</a></li>
+            <li><a href="/adoption">Adoption Application</a></li>
+            <li><a href="/volunteer">Volunteer</a></li>
 
-        <div class = dropdown-container>
-          <button class="dropdown" aria-haspopup="true" aria-expanded="false">More</button>
-          <ul class="dropdown-menu" aria-label="More options">
-              <li><a href = "/admin">Admin View</a></li>
-              <li><a href = "/applications">Application View</a></li>
-              <li><a href = "/addanimal">Add Animal</a></li> 
-              <li><a href = "/editanimal">Edit Animal</a></li>
+            <div class="dropdown-container">
+                <button class="dropdown" aria-haspopup="true" aria-expanded="false">More</button>
+                <ul class="dropdown-menu" aria-label="More options">
+                    <li><a href="/admin">Admin View</a></li>
+                    <li><a href="/applications">Application View</a></li>
+                    <li><a href="/addanimal">Add Animal</a></li>
+                </ul>
+            </div>
+        </ul>
 
-      
-          </ul>
-        </div>
-      </ul>
-
-
-
-      <ul class="nav-links nav-right">
-        <li><a href="/login">Sign In</a></li>
-        <li><a href="/register">Account</a></li>
-      </ul>
+        <ul class="nav-links nav-right">
+            <li><a href="/login">Sign In</a></li>
+            <li><a href="/register">Account</a></li>
+        </ul>
     </div>
-  </nav>
+</nav>
 
-  <div class="content">
+<div class="content">
     <h1>View Animals</h1>
     <p>Welcome to the View Animals page. Here you can browse through the animals available for adoption.</p>
 
     <form action="/pets/search" method="get">
-      <input
-        type="text"
-        name="keyword"
-        placeholder="Search by breed, name,age,size, or gender.">
+        <input type="text" name="keyword"
+               placeholder="Search by breed, name, age, size, or gender."
+               th:value="${keyword}">
         <button type="submit">Search</button>
+        <a href="/animals">Clear Search</a>
     </form>
 
+    <p th:if="${#lists.isEmpty(animals)}">
+        No animals found.
+    </p>
+
     <div class="animal-list">
-      <div class="animal-card">
-        <img class="animal-image" src="\Pictures\Labrador Retriever  1_0.avif" alt="Animal 1">
-        <h2>Animal 1</h2>
-        <p>Breed: Labrador Retriever</p>
-        <p>Age: 3 years</p>
+        <div class="animal-card" th:each="animal : ${animals}">
 
-        <a href="/animal">View Details</a>
-         <div class="animal-buttons">
-        <a href="/editanimal">Edit Animal</a>
+            <img class="animal-image"
+                 th:if="${animal.imageUrl != null and !animal.imageUrl.isEmpty()}"
+                 th:src="${animal.imageUrl}"
+                 th:alt="${animal.name}">
 
-        <button type="button" onclick="deleteAnimal()">
-            Delete Animal
-        </button>
-    </div>
-      </div>
+            <h2 th:text="${animal.name}">Animal Name</h2>
+            <p>Breed: <span th:text="${animal.breed}"></span></p>
+            <p>Age: <span th:text="${animal.age}"></span></p>
+            <p>Status: <span th:text="${animal.adoptionStatus}"></span></p>
 
-      <div class="animal-card">
-        <img class="animal-image" src="\Pictures\German-Shepherd-dog-Alsatian.webp" alt="Animal 2">
-        <h2>Animal 2</h2>
-        <p>Breed: German Shepherd</p>
-        <p>Age: 5 years</p>
-        <a href="/animal">View Details</a>
+            <a th:href="@{/animal(id=${animal.id})}">View Details</a>
 
-         <div class="animal-buttons">
-        <a href="/editanimal">Edit Animal</a>
+            <div class="animal-buttons">
+                <a th:href="@{/editanimal(id=${animal.id})}">Edit Animal</a>
 
-        <button type="button" onclick="deleteAnimal()">
-            Delete Animal
-        </button>
-    </div>
-      </div>
+                <form action="/animals/delete" method="post">
+                    <input type="hidden" name="id" th:value="${animal.id}">
+                    <button type="submit">Delete Animal</button>
+                </form>
+            </div>
 
-      <div class="animal-card">
-        <img class="animal-image" src="\Pictures\Calicocat.jpg" alt="Animal 3">
-        <h2>Animal 3</h2>
-        <p>Breed: Calico Cat</p>
-        <p>Age: 2 years</p>
-        <a href="/animal">View Details</a>
-
-       <div class="animal-buttons">
-        <a href="/editanimal">Edit Animal</a>
-
-        <button type="button" onclick="deleteAnimal()">
-            Delete Animal
-        </button>
-         </div>
-
-      </div>
-      <div class="animal-card">
-        <img class="animal-image" src="\Pictures\Persiancat.jpg" alt="Animal 4">
-        <h2>Animal 4</h2>
-        <p>Breed: Persian Cat</p>
-        <p>Age: 4 years</p>
-        <a href="/animal">View Details</a>
-
-         <div class="animal-buttons">
-        <a href="/editanimal">Edit Animal</a>
-
-        <button type="button" onclick="deleteAnimal()">
-            Delete Animal
-        </button>
         </div>
-
-      </div>
-      
-      <!-- Add more animal cards as needed -->
-
     </div>
-  </div>
+</div>
 
-  <script>
+<script>
     const toggle = document.querySelector('.menu-toggle');
     const menu = document.getElementById('nav-main');
-    toggle.addEventListener('click', () => {
-      const open = menu.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open);
-    });
-  </script>    
 
-  <footer class="footer">
-    <a href = /contactus>Contact Us</a>
+    toggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+    });
+</script>
+
+<footer class="footer">
+    <a href="/contactus">Contact Us</a>
     <p>&copy; 2023 Animal Shelter. All rights reserved.</p>
-  </footer>
+</footer>
 
 </body>
-
 </html>
