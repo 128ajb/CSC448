@@ -1,0 +1,71 @@
+<!-- Jordan Buck and AJ Burnham -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Applications</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="content">
+    <h1>Volunteer Applications</h1>
+
+    <div th:if="${#lists.isEmpty(volunteers)}">
+        <p>No volunteer applications have been submitted yet.</p>
+    </div>
+
+    <div th:each="volunteer : ${volunteers}" class="application-card">
+
+        <h2>
+            <span th:text="${volunteer.firstName}"></span>
+            <span th:text="${volunteer.lastName}"></span>
+        </h2>
+
+        <p><strong>Email:</strong>
+            <span th:text="${volunteer.email}"></span>
+        </p>
+
+        <p><strong>Phone:</strong>
+            <span th:text="${volunteer.phone}"></span>
+        </p>
+
+        <p><strong>Address:</strong>
+            <span th:text="${volunteer.address}"></span>
+        </p>
+
+        <p><strong>Available Days:</strong>
+            <span th:text="${volunteer.days}"></span>
+        </p>
+
+        <p><strong>Available Times:</strong>
+            <span th:text="${volunteer.times}"></span>
+        </p>
+
+        <p><strong>Submitted:</strong>
+            <span th:text="${volunteer.submittedAt}"></span>
+        </p>
+
+    </div>
+</main>
+
+<script>
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('nav-main');
+
+    toggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+    });
+</script>
+
+<footer class="footer">
+    <a href="/contactus">Contact Us</a>
+    <p>&copy; 2023 Animal Shelter. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!-- Jordan Buck and AJ Burnham -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Submissions</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="content">
+    <h1>Contact Submissions</h1>
+
+    <div th:if="${#lists.isEmpty(contacts)}">
+        <p>No contact messages have been submitted yet.</p>
+    </div>
+
+    <div th:each="contact : ${contacts}" class="application-card">
+
+        <h2>
+            <span th:text="${contact.firstName}"></span>
+            <span th:text="${contact.lastName}"></span>
+        </h2>
+
+        <p><strong>Email:</strong>
+            <span th:text="${contact.email}"></span>
+        </p>
+
+        <p><strong>Phone:</strong>
+            <span th:text="${contact.phone}"></span>
+        </p>
+
+        <p><strong>Message:</strong></p>
+        <p th:text="${contact.message}"></p>
+
+        <p><strong>Submitted:</strong>
+            <span th:text="${contact.submittedAt}"></span>
+        </p>
+
+    </div>
+</main>
+
+<script>
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('nav-main');
+
+    toggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+    });
+</script>
+
+<footer class="footer">
+    <a href="/contactus">Contact Us</a>
+    <p>&copy; 2023 Animal Shelter. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -12,19 +12,27 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import com.CSC448.Project.service.volunteerService;
+import java.util.List;
+import com.CSC448.Project.service.contactService;
 
 @Controller
 public class ApplicationController {
 
     private final applicationService applicationService;
     private final userService userService;
+    private final volunteerService volunteerService;
+    private final contactService contactService;
+
 
     public ApplicationController(
             applicationService applicationService,
-            userService userService) {
+            userService userService, volunteerService volunteerService, contactService contactService) {
 
         this.applicationService = applicationService;
         this.userService = userService;
+        this.volunteerService = volunteerService;
+        this.contactService = contactService;
     }
 
     private user getLoggedInUser(HttpSession session) {
@@ -184,4 +192,91 @@ public String applicationTest() {
 
         return "redirect:/applications";
     }
+@PostMapping("/volunteer/submit")
+public String submitVolunteer(
+        @RequestParam String firstname,
+        @RequestParam String lastname,
+        @RequestParam String email,
+        @RequestParam String phone,
+        @RequestParam String address,
+        @RequestParam(required = false) List<String> days,
+        @RequestParam(required = false) List<String> times,
+        RedirectAttributes redirectAttributes) {
+
+    String selectedDays = days == null ? "" : String.join(", ", days);
+    String selectedTimes = times == null ? "" : String.join(", ", times);
+
+    volunteerService.submitVolunteer(
+        firstname.trim(),
+        lastname.trim(),
+        email.trim(),
+        phone.trim(),
+        address.trim(),
+        selectedDays,
+        selectedTimes
+    );
+
+    redirectAttributes.addFlashAttribute(
+        "successMessage",
+        "Your volunteer application has been submitted!"
+    );
+
+    return "redirect:/volunteer";
+}
+@GetMapping("/volunteers")
+public String viewVolunteers(
+        HttpSession session,
+        Model model) {
+
+    if (!isAdmin(session)) {
+        return "redirect:/";
+    }
+
+    model.addAttribute(
+        "volunteers",
+        volunteerService.getAllVolunteers()
+    );
+
+    return "volunteerview";
+}
+@PostMapping("/contact/submit")
+public String submitContact(
+        @RequestParam String firstname,
+        @RequestParam String lastname,
+        @RequestParam String email,
+        @RequestParam String phone,
+        @RequestParam String message,
+        RedirectAttributes redirectAttributes) {
+
+    contactService.submitContact(
+        firstname.trim(),
+        lastname.trim(),
+        email.trim(),
+        phone.trim(),
+        message.trim()
+    );
+
+    redirectAttributes.addFlashAttribute(
+        "successMessage",
+        "Your message has been submitted successfully!"
+    );
+
+    return "redirect:/contactus";
+}
+@GetMapping("/contacts")
+public String viewContacts(
+        HttpSession session,
+        Model model) {
+
+    if (!isAdmin(session)) {
+        return "redirect:/";
+    }
+
+    model.addAttribute(
+        "contacts",
+        contactService.getAllContacts()
+    );
+
+    return "contactview";
+}
 }

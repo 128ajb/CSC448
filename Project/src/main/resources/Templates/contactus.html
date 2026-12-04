@@ -1,7 +1,6 @@
 <!-- Jordan Buck and AJ Burnham -->
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
@@ -12,7 +11,7 @@
 
     <div class = "application-container">
         <h1>Contact Us</h1>
-        <form>
+        <form action="/contact/submit" method="post">
             <div class="form-row">
                 <label for="firstname">First Name:</label>
                 <input type="text" id="firstname" name="firstname" required>
