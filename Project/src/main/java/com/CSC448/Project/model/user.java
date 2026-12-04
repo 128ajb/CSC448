@@ -8,16 +8,19 @@ public class user {
     private String lastName;
     private String email;
     private String passwordHash;
+    private String role;
 
     public user() {
     }
 
-    public user(String id, String firstName, String lastName, String email, String passwordHash) {
+    public user(String id, String firstName, String lastName,
+                String email, String passwordHash, String role) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.passwordHash = passwordHash;
+        this.role = role;
     }
 
     public String getId() {
@@ -58,5 +61,13 @@ public class user {
 
     public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }

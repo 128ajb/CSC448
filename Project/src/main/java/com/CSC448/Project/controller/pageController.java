@@ -30,10 +30,7 @@ public pageController(userService userService) {
         return "adoptionapplication";
     }
 
-    @GetMapping("/applications")
-public String applicationView() {
-    return "applicationview";
-}
+
 
 @GetMapping("/admin")
 public String adminView() {

@@ -61,13 +61,23 @@ public class userService {
             for (String line : Files.readAllLines(usersFile)) {
                 String[] fields = line.split(",", -1);
 
-                if (fields.length == 5) {
+                if (fields.length == 5 || fields.length == 6) {
+
+                    String role = fields.length == 6
+                        ? decode(fields[5])
+                        : "USER";
+
+                    if (role == null || role.isBlank()) {
+                        role = "USER";
+                    }
+
                     users.add(new user(
                         decode(fields[0]),
                         decode(fields[1]),
                         decode(fields[2]),
                         decode(fields[3]),
-                        decode(fields[4])
+                        decode(fields[4]),
+                        role
                     ));
                 }
             }
@@ -87,7 +97,8 @@ public class userService {
                 encode(currentUser.getFirstName()) + "," +
                 encode(currentUser.getLastName()) + "," +
                 encode(currentUser.getEmail()) + "," +
-                encode(currentUser.getPasswordHash())
+                encode(currentUser.getPasswordHash()) + "," +
+                encode(currentUser.getRole())
             );
         }
 
@@ -118,7 +129,8 @@ public class userService {
             firstName,
             lastName,
             email,
-            passwordHash
+            passwordHash,
+            "USER"
         );
 
         users.add(newUser);
@@ -136,16 +148,39 @@ public class userService {
 
         return null;
     }
-public user findById(String id) {
-    for (user currentUser : loadUsers()) {
-        if (currentUser.getId().equals(id)) {
-            return currentUser;
+
+    public user findById(String id) {
+        for (user currentUser : loadUsers()) {
+            if (currentUser.getId().equals(id)) {
+                return currentUser;
+            }
         }
+
+        return null;
     }
 
-    return null;
-}
     public boolean checkPassword(String rawPassword, String passwordHash) {
         return passwordEncoder.matches(rawPassword, passwordHash);
     }
+
+
+public boolean updateUserRole(String id, String role) {
+
+    if (!"USER".equals(role) && !"ADMIN".equals(role)) {
+        throw new IllegalArgumentException("Invalid user role.");
+    }
+
+    List<user> users = loadUsers();
+
+    for (user currentUser : users) {
+        if (currentUser.getId().equals(id)) {
+            currentUser.setRole(role);
+            saveUsers(users);
+            return true;
+        }
+    }
+
+    return false;
+}
+
 }
