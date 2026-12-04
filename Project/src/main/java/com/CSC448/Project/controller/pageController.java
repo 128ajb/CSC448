@@ -23,10 +23,7 @@ public pageController(userService userService) {
         return "index";
     }
 
-    @GetMapping("/animals")
-    public String viewAnimals() {
-        return "viewanimal";
-    }
+
 
     @GetMapping("/adoption")
     public String adoptionApplication() {
@@ -60,25 +57,13 @@ public String login() {
     return "login";
 }
 
-@GetMapping("/animal")
-public String specificAnimal() {
-    return "specificanimal";
-}
 
 @GetMapping("/volunteer")
 public String volunteer() {
     return "volunteer";
 }
 
-@GetMapping("/addanimal")
-public String addAnimal() {
-    return "addanimal";
-}
 
-@GetMapping("/editanimal")
-public String editAnimal() {
-    return "editanimal";
-}
 
 @GetMapping("/contactus")
 public String contactUs() {
